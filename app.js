@@ -229,6 +229,16 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  // keep the floating button off the form buttons
+  var forms = [document.getElementById('date'), document.getElementById('book')].filter(Boolean);
+  if ('IntersectionObserver' in window && forms.length) {
+    var formWatch = new IntersectionObserver(function (entries) {
+      var covering = entries.some(function (e) { return e.isIntersecting; });
+      fab.classList.toggle('is-hidden', covering);
+    }, { rootMargin: '-30% 0px -10% 0px', threshold: 0 });
+    forms.forEach(function (el) { formWatch.observe(el); });
+  }
+
   /* ---------- reveal on scroll ---------- */
 
   if ('IntersectionObserver' in window) {
