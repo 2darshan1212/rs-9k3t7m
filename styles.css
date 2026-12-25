@@ -353,6 +353,23 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;margin:0
   vertical-align:middle;
 }
 
+.price-tbd{
+  font-family:var(--sans);
+  font-size:13px;
+  color:var(--muted);
+  display:flex;
+  align-items:baseline;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.price-tbd .blank{
+  font-family:var(--serif);
+  font-size:16px;
+  color:var(--gold-soft);
+  padding:1px 10px 3px;
+  border-bottom:1px dashed rgba(201,162,39,.55);
+}
+
 .pack ul{
   margin:0 0 18px;
   padding:0;
